@@ -1,0 +1,38 @@
+La diurnal mean è la media di tutti i valori misurati alla stessa ora del giorno, su tutti i giorni: ottieni 24 valori, da 0 a 23. Apri il file in Google Sheets (se resta in .xlsx, fai File → Salva come Fogli Google) e segui questi passi.
+
+1. Aggiungi la colonna dell'ora
+
+Nel foglio outdoor scrivi Ora in N1, e in N2:
+
+=ARRAYFORMULA(IF(LEFT(A2:A;10)<"2026-11-27"; ""; VALUE(MID(A2:A;12;2))))
+
+Si compila da sola su tutte le righe. Esclude anche i dati del 19 e 26 novembre, che con circa 25 °C e CO2 sui 600-870 ppm sembrano prove fatte al chiuso e falserebbero le medie del pomeriggio.
+
+2. Crea la tabella delle medie
+
+In un nuovo foglio, chiamato per esempio diurnal:
+
+A1: Ora
+B1: CO2 (ppm)
+A2: =SEQUENCE(24;1;0)
+B2:
+=IFERROR(AVERAGEIFS(outdoor!$D:$D; outdoor!$N:$N; $A2); "")
+
+Poi trascina B2 fino a B25. Per controllo, all'ora 0 dovresti ottenere circa 403,3 ppm.
+
+3. Altri parametri
+
+Usa la stessa formula cambiando solo $D:$D:
+
+Parametro	Colonna
+PM2.5 corretto	B
+Particelle 0.3 µm	C
+CO2 corretta	D
+Temperatura corretta	E
+Heat Index	F
+Umidità corretta	H
+TVOC (ppb)	I
+TVOC index	J
+NOx index	K
+PM1	L
+PM10	M
